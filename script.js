@@ -5,9 +5,10 @@ var lang="fr",els=document.querySelectorAll("[data-en]");
 els.forEach(function(e){e.setAttribute("data-fr",e.innerHTML)});
 var T={ar:{bad:"يرجى ملء جميع الحقول بعنوان بريد إلكتروني صالح.",ok:"شكرًا! تم إرسال رسالتك بنجاح.",err:"حدث خطأ. يرجى المحاولة مجددًا أو مراسلتي مباشرة عبر البريد الإلكتروني.",sending:"جارٍ الإرسال…"},fr:{bad:"Veuillez remplir tous les champs avec une adresse e-mail valide.",ok:"Merci ! Votre message a bien été envoyé.",err:"Une erreur est survenue. Veuillez réessayer ou m'écrire directement par e-mail.",sending:"Envoi en cours…"},en:{bad:"Please complete all fields with a valid email address.",ok:"Thank you! Your message has been sent.",err:"Something went wrong. Please try again or email me directly.",sending:"Sending…"}};
 var NX={fr:["en","EN"],en:["ar","عربي"],ar:["fr","FR"]};
-function setLang(l){lang=l;els.forEach(function(e){e.innerHTML=e.getAttribute("data-"+l)||e.getAttribute("data-fr")});document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";document.getElementById("lg").textContent=NX[l][1];document.querySelectorAll("[data-ph-en]").forEach(function(e){e.placeholder=l=="fr"?e.getAttribute("data-ph-fr"):e.getAttribute("data-ph-en")})}
+function setLang(l){lang=l;document.querySelectorAll("[data-cv]").forEach(function(a){a.href="assets/CV_Hamza_Khaldi_"+(l=="fr"?"FR":"EN")+".pdf"});try{localStorage.setItem("lang",l)}catch(e){}els.forEach(function(e){e.innerHTML=e.getAttribute("data-"+l)||e.getAttribute("data-fr")});document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";document.getElementById("lg").textContent=NX[l][1];document.querySelectorAll("[data-ph-en]").forEach(function(e){e.placeholder=l=="fr"?e.getAttribute("data-ph-fr"):e.getAttribute("data-ph-en")})}
 document.getElementById("lg").onclick=function(){setLang(NX[lang][0])};
 document.querySelectorAll("h2").forEach(function(h){h.classList.add("rv")});
+var q=new URLSearchParams(location.search).get("lang");if(!q){try{q=localStorage.getItem("lang")}catch(e){}}if(T[q])setLang(q);
 /* reveal */
 var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in2");io.unobserve(x.target)}})},{threshold:.12});
 document.querySelectorAll(".rv").forEach(function(el,i){el.style.transitionDelay=(i%4)*80+"ms";io.observe(el)});
@@ -18,8 +19,6 @@ var so=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isInterse
 document.querySelectorAll("header[id],section[id]").forEach(function(s){so.observe(s)});
 document.getElementById("bg").onclick=function(){nav.classList.toggle("open")};ls.forEach(function(l){l.addEventListener("click",function(){nav.classList.remove("open")})});
 document.getElementById("th").onclick=function(){var r=document.documentElement,d=getComputedStyle(r).getPropertyValue("--bg").trim()=="#08101d";r.setAttribute("data-theme",d?"light":"dark")};
-/* 3D tilt */
-if(fine&&!rm)document.querySelectorAll(".tl").forEach(function(c){c.addEventListener("mousemove",function(e){var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform="perspective(800px) rotateY("+x*7+"deg) rotateX("+-y*7+"deg) translateY(-3px)"});c.addEventListener("mouseleave",function(){c.style.transform=""})});
 /* spotlight + count-up */
 if(fine)document.querySelectorAll(".sf").forEach(function(c){c.addEventListener("mousemove",function(e){var b=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-b.left+"px");c.style.setProperty("--my",e.clientY-b.top+"px")})});
 var co=new IntersectionObserver(function(e){e.forEach(function(x){if(!x.isIntersecting)return;co.unobserve(x.target);var el=x.target,n=+el.dataset.n,t0=performance.now();(function s(t){var p=Math.min((t-t0)/1200,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(s)})(t0)})},{threshold:.5});
